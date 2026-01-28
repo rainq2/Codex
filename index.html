@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>個人社群連結</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+  <body class="bg-slate-950 text-slate-100">
+    <div id="root"></div>
+
+    <script type="text/babel">
+      const socialLinks = [
+        {
+          name: "Instagram",
+          handle: "@yourname",
+          description: "日常靈感與生活紀錄",
+          url: "https://instagram.com/yourname",
+          color: "from-pink-500 to-orange-400",
+          icon: "📸",
+        },
+        {
+          name: "YouTube",
+          handle: "@yourchannel",
+          description: "分享學習與創作影片",
+          url: "https://youtube.com/yourchannel",
+          color: "from-red-500 to-rose-400",
+          icon: "▶️",
+        },
+        {
+          name: "GitHub",
+          handle: "@yourname",
+          description: "開源專案與程式碼",
+          url: "https://github.com/yourname",
+          color: "from-slate-600 to-slate-400",
+          icon: "💻",
+        },
+        {
+          name: "LinkedIn",
+          handle: "@yourname",
+          description: "職涯與專業交流",
+          url: "https://linkedin.com/in/yourname",
+          color: "from-sky-500 to-blue-400",
+          icon: "💼",
+        },
+      ];
+
+      function App() {
+        return (
+          <main className="min-h-screen bg-[radial-gradient(circle_at_top,_#1e293b,_#0f172a_55%,_#020617)] px-6 py-12">
+            <section className="mx-auto flex w-full max-w-4xl flex-col gap-10">
+              <header className="flex flex-col gap-6 text-center">
+                <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-slate-800 text-3xl shadow-lg shadow-indigo-500/20">
+                  🌟
+                </div>
+                <div className="space-y-3">
+                  <p className="text-sm uppercase tracking-[0.3em] text-indigo-300">Hello, I am</p>
+                  <h1 className="text-4xl font-semibold text-white sm:text-5xl">林曉軒</h1>
+                  <p className="text-base text-slate-300 sm:text-lg">
+                    我是一位熱愛分享的創作者，歡迎透過以下社群一起交流、合作。
+                  </p>
+                </div>
+              </header>
+
+              <div className="grid gap-6 md:grid-cols-2">
+                {socialLinks.map((link) => (
+                  <a
+                    key={link.name}
+                    href={link.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group flex flex-col gap-4 rounded-2xl border border-white/10 bg-slate-900/70 p-6 shadow-xl shadow-black/30 transition hover:-translate-y-1 hover:border-white/20 hover:bg-slate-900"
+                  >
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <div
+                          className={`flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br ${link.color} text-2xl shadow-lg shadow-black/20`}
+                        >
+                          {link.icon}
+                        </div>
+                        <div>
+                          <h2 className="text-lg font-semibold text-white">{link.name}</h2>
+                          <p className="text-sm text-slate-400">{link.handle}</p>
+                        </div>
+                      </div>
+                      <span className="text-slate-500 transition group-hover:text-indigo-300">↗</span>
+                    </div>
+                    <p className="text-sm text-slate-300">{link.description}</p>
+                    <div className="mt-auto flex items-center justify-between text-xs text-slate-400">
+                      <span>點擊前往</span>
+                      <span className="rounded-full bg-white/10 px-3 py-1 text-slate-200">Follow</span>
+                    </div>
+                  </a>
+                ))}
+              </div>
+
+              <footer className="flex flex-col items-center gap-2 text-center text-sm text-slate-500">
+                <p>也可以透過 email 聯繫：hello@example.com</p>
+                <p>© 2024 Lin Xiaoxuan. All rights reserved.</p>
+              </footer>
+            </section>
+          </main>
+        );
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(<App />);
+    </script>
+  </body>
+</html>
